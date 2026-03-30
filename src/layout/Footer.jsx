@@ -1,16 +1,18 @@
-import { Github, Linkedin, Twitter, Heart } from "lucide-react";
+import { Github, Linkedin, Facebook, Heart } from "lucide-react";
 
 const socialLinks = [
-  { icon: Github, href: "#", label: "GitHub" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Twitter, href: "#", label: "Twitter" },
+  { icon: Github, href: "https://github.com/AL-AM1N", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/md-al-amin57/", label: "LinkedIn" },
+  { icon: Facebook, href: "https://www.facebook.com/md.al.amin.899097", label: "Facebook" },
 ];
 
 const footerLinks = [
   { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { href: "#education", label: "Education" },
+  { href: "#certificates", label: "Certificates" },
 ];
 
 export const Footer = () => {
@@ -23,10 +25,10 @@ export const Footer = () => {
           {/* Logo & Copyright */}
           <div className="text-center md:text-left">
             <a href="#" className="text-xl font-bold tracking-tight">
-              PM<span className="text-primary">.</span>
+              AL <span className="text-primary">/</span> AMIN
             </a>
             <p className="text-sm text-muted-foreground mt-2">
-              © {currentYear} Pedro Machado. All rights reserved.
+              © {currentYear} MD. AL-AMIN. All rights reserved.
             </p>
           </div>
 

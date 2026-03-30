@@ -1,38 +1,24 @@
+import { Briefcase, ExternalLink } from "lucide-react";
+
 const experiences = [
   {
-    period: "2022 — Present",
-    role: "Senior Frontend Engineer",
-    company: "Tech Innovators Inc.",
+    period: "Jan 2025 — Feb 2026",
+    role: "Web Developer (Intern + Full-time)",
+    company: "Ekattor IT",
+    link: "https://www.ekattorit.com/",
     description:
-      "Leading frontend architecture for a suite of fintech products. Implemented micro-frontend architecture, reduced bundle size by 40%, and mentored a team of 5 developers.",
-    technologies: ["React", "TypeScript", "Next.js", "GraphQL"],
-    current: true,
-  },
-  {
-    period: "2020 — 2022",
-    role: "Frontend Engineer",
-    company: "Digital Solutions Co.",
-    description:
-      "Built and maintained multiple React applications for enterprise clients. Introduced automated testing practices that improved code coverage to 85%.",
-    technologies: ["React", "Redux", "Jest", "Cypress"],
+      "Developed scalable and responsive web applications using React.js, Tailwind CSS, and modern JavaScript. Collaborated with designers to transform UI/UX prototypes into functional interfaces and optimized performance across all platforms.",
+    technologies: ["React.js", "Tailwind CSS", "JavaScript", "REST API"],
     current: false,
   },
   {
-    period: "2019 — 2020",
-    role: "Junior Developer",
-    company: "StartUp Labs",
+    period: "Feb 2022 — Dec 2024",
+    role: "Information Analysis and Data Entry Executive",
+    company: "eChithi",
+    link: "https://echithi.com/home/",
     description:
-      "Contributed to the development of a SaaS platform from MVP to production. Collaborated with designers to implement pixel-perfect UI components.",
-    technologies: ["React", "Node.js", "MongoDB", "AWS"],
-    current: false,
-  },
-  {
-    period: "2018 — 2019",
-    role: "Freelance Developer",
-    company: "Self-Employed",
-    description:
-      "Delivered custom web solutions for small businesses and startups. Built 15+ websites and applications, handling everything from design to deployment.",
-    technologies: ["JavaScript", "PHP", "WordPress", "MySQL"],
+      "Managed critical data analysis and entry operations. Utilized specialized website dashboards and office productivity tools to maintain high data accuracy and operational efficiency.",
+    technologies: ["Dashboard", "MS Excel", "MS Word", "Google Sheet"],
     current: false,
   },
 ];
@@ -40,98 +26,91 @@ const experiences = [
 export const Experience = () => {
   return (
     <section id="experience" className="py-32 relative overflow-hidden">
-      <div
-        className="absolute top-1/2 left-1/4 w-96
-       h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2"
-      />
+      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2" />
 
       <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
         <div className="max-w-3xl mb-16">
-          <span
-            className="text-secondary-foreground text-sm
-           font-medium tracking-wider uppercase animate-fade-in"
-          >
+          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
             Career Journey
           </span>
-          <h2
-            className="text-4xl md:text-5xl font-bold
-           mt-4 mb-6 animate-fade-in animation-delay-100
-            text-secondary-foreground"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
             Experience that{" "}
             <span className="font-serif italic font-normal text-white">
-              {" "}
               speaks volumes.
             </span>
           </h2>
 
-          <p
-            className="text-muted-foreground
-           animate-fade-in animation-delay-200"
-          >
-            A timeline of my professional growth, from curious beginner to
-            senior engineer leading teams and building products at scale.
+          <p className="text-muted-foreground animate-fade-in animation-delay-200">
+            A track record of my professional growth, building scalable web applications and delivering high-quality digital solutions.
           </p>
         </div>
 
-        {/* Timeline */}
-        <div className="relative">
-          <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,166,0.8)]" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {experiences.map((exp, idx) => {
+            // Make the first card span 2 columns on mostly-large screens if it's the current one
+            const isFeatured = exp.current && idx === 0;
 
-          {/* Experience Items */}
-          <div className="space-y-12">
-            {experiences.map((exp, idx) => (
+            return (
               <div
                 key={idx}
-                className="relative grid md:grid-cols-2 gap-8 animate-fade-in"
+                className={`glass p-8 rounded-3xl border border-primary/20 hover:border-primary/50 transition-all duration-300 group flex flex-col ${
+                  isFeatured ? "md:col-span-2 md:flex-row md:items-center gap-8" : "gap-6"
+                }`}
                 style={{ animationDelay: `${(idx + 1) * 150}ms` }}
               >
-                {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1/2 ring-4 ring-background z-10">
-                  {exp.current && (
-                    <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-75" />
-                  )}
-                </div>
-
-                {/* Content */}
-                <div
-                  className={`pl-8 md:pl-0 ${
-                    idx % 2 === 0
-                      ? "md:pr-16 md:text-right"
-                      : "md:col-start-2 md:pl-16"
-                  }`}
-                >
-                  <div
-                    className={`glass p-6 rounded-2xl border border-primary/30 hover:border-primary/50 transition-all duration-500`}
-                  >
-                    <span className="text-sm text-primary font-medium">
-                      {exp.period}
-                    </span>
-                    <h3 className="text-xl font-semibold mt-2">{exp.role}</h3>
-                    <p className="text-muted-foreground">{exp.company}</p>
-                    <p className="text-sm text-muted-foreground mt-4">
-                      {exp.description}
-                    </p>
-                    <div
-                      className={`flex flex-wrap gap-2 mt-4 ${
-                        idx % 2 === 0 ? "md:justify-end" : ""
-                      }`}
-                    >
-                      {exp.technologies.map((tech, techIdx) => (
-                        <span
-                          key={techIdx}
-                          className="px-3 py-1 bg-surface text-xs rounded-full text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                <div className={`flex flex-col ${isFeatured ? "md:w-1/2" : "flex-1"}`}>
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                      <Briefcase className="w-6 h-6 text-primary" />
                     </div>
+                    <div>
+                      <span className="text-sm font-bold text-primary flex items-center gap-2">
+                        {exp.period}
+                        {exp.current && (
+                          <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-2xl font-bold text-foreground mb-1">{exp.role}</h3>
+                  <div className="flex items-center gap-2 mb-4">
+                    <p className="text-lg text-muted-foreground">{exp.company}</p>
+                    {exp.link && (
+                      <a 
+                        href={exp.link} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                
+                <div className={`flex flex-col justify-between ${isFeatured ? "md:w-1/2" : "flex-1"}`}>
+                  <p className="text-muted-foreground leading-relaxed mb-6">
+                    {exp.description}
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {exp.technologies.map((tech, techIdx) => (
+                      <span
+                        key={techIdx}
+                        className="px-3 py-1.5 bg-surface text-xs font-medium rounded-lg text-muted-foreground border border-border group-hover:border-primary/30 transition-colors"
+                      >
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

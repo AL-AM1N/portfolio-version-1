@@ -1,41 +1,38 @@
 import { ArrowUpRight, Github } from "lucide-react";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
+import parcelhub from './../../public/projects/parcelHub.png'
+import tourbengal from './../../public/projects/tourBengal.png'
+
 const projects = [
   {
-    title: "Fintech Dashboard",
+    title: "ParcelHub – Parcel Delivery App",
     description:
-      "A comprehensive financial analytics platform with real-time data visualization, portfolio management, and AI-powered insights.",
-    image: "/projects/project1.png",
-    tags: ["React", "Typescript", "NodeJS"],
-    link: "#",
-    github: "#",
+      "A secure parcel management system using JWT authentication and role-based access control. Features a dynamic dashboard for real-time tracking and delivery status updates.",
+    image: parcelhub,
+    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Firebase", "JWT"],
+    link: "https://percel-hub.web.app",
+    githubClient: "https://github.com/AL-AM1N/ParcelHub-A-Parcel-Management-System",
+    githubServer: "https://github.com/AL-AM1N/parcel-hub-server",
   },
   {
-    title: "E-Commerce Platform",
+    title: "Tour Bengal – Tourism Platform",
     description:
-      "A full-featured e-commerce solution with inventory management, payment processing, and analytics dashboard.",
-    image: "/projects/project2.png",
-    tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind"],
-    link: "#",
-    github: "#",
+      "A modern tourism booking platform with an intuitive user interface, responsive UI components, and secure Firebase authentication for seamless travel planning.",
+    image: tourbengal,
+    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Firebase"],
+    link: "https://tour-bengal-client.vercel.app/",
+    githubClient: "https://github.com/AL-AM1N/tour-Bengal-client",
+    githubServer: "https://github.com/AL-AM1N/tour-bengal-server",
   },
   {
-    title: "AI Writing Assistant",
+    title: "JobNest - Job Portal",
     description:
-      "An intelligent writing tool powered by GPT-4, helping users create better content faster.",
-    image: "/projects/project3.png",
-    tags: ["React", "OpenAI", "Python", "FastAPI"],
+      "A full-featured job portal where admins can manage postings and applications, while users can browse and apply for jobs with real-time status tracking.",
+    image: "/projects/jobnest.png",
+    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Firebase", "JWT"],
     link: "#",
-    github: "#",
-  },
-  {
-    title: "Project Management Tool",
-    description:
-      "A collaborative workspace for teams with real-time updates, task tracking, and integrations.",
-    image: "/projects/project4.png",
-    tags: ["Next.js", "Socket.io", "MongoDB", "Redis"],
-    link: "#",
-    github: "#",
+    githubClient: "https://github.com/AL-AM1N/job-portal-client",
+    githubServer: "https://github.com/AL-AM1N/job-portal-server",
   },
 ];
 
@@ -65,11 +62,11 @@ export const Projects = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, idx) => (
             <div
               key={idx}
-              className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1"
+              className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1 border border-primary/10 hover:border-primary/30 transition-all duration-300"
               style={{ animationDelay: `${(idx + 1) * 100}ms` }}
             >
               {/* Image */}
@@ -85,19 +82,42 @@ export const Projects = () => {
                  to-transparent opacity-60"
                 />
                 {/* Overlay Links */}
-                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <a
-                    href={project.link}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <ArrowUpRight className="w-5 h-5" />
-                  </a>
-                  <a
-                    href={project.github}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <Github className="w-5 h-5" />
-                  </a>
+                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+                  {project.link !== "#" && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all group/link"
+                      title="Live Preview"
+                    >
+                      <ArrowUpRight className="w-5 h-5" />
+                    </a>
+                  )}
+                  {project.githubClient && (
+                    <a
+                      href={project.githubClient}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all flex items-center gap-2"
+                      title="Client Repo"
+                    >
+                      <Github className="w-5 h-5" />
+                      <span className="text-[10px] font-bold uppercase">Client</span>
+                    </a>
+                  )}
+                  {project.githubServer && (
+                    <a
+                      href={project.githubServer}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all flex items-center gap-2"
+                      title="Server Repo"
+                    >
+                      <Github className="w-5 h-5" />
+                      <span className="text-[10px] font-bold uppercase">Server</span>
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -114,14 +134,14 @@ export const Projects = () => {
                    group-hover:-translate-y-1 transition-all"
                   />
                 </div>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-muted-foreground text-sm line-clamp-3">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag, tagIdx) => (
                     <span
                       key={tagIdx}
-                      className="px-4 py-1.5 rounded-full bg-surface text-xs font-medium border border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
+                      className="px-3 py-1 rounded-full bg-surface text-[10px] font-medium border border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
                     >
                       {tag}
                     </span>
@@ -134,10 +154,10 @@ export const Projects = () => {
 
         {/* View All CTA */}
         <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <AnimatedBorderButton>
+          {/* <AnimatedBorderButton>
             View All Projects
             <ArrowUpRight className="w-5 h-5" />
-          </AnimatedBorderButton>
+          </AnimatedBorderButton> */}
         </div>
       </div>
     </section>
